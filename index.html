@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Kişisel Finans Yöneticisi 2.3</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gelişmiş Finans Yönetimi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 25px;
+            background-color: #f5f7fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 35px;
+        }
+        .section {
+            margin-bottom: 35px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #219a52;
+        }
+        .result-section {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        .result-item {
+            margin: 15px 0;
+            font-size: 16px;
+            padding: 10px;
+            border-left: 4px solid #3498db;
+        }
+        .error-message {
+            color: #e74c3c;
+            padding: 10px;
+            background: #fdedec;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .chart-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        #savingsChart, #expensePieChart {
+            max-height: 400px;
+            margin: 20px auto;
+        }
+        .legend-explanation {
+            margin-top: 20px;
+            font-size: 15px;
+            background: #eef6f9;
+            border-radius: 8px;
+            padding: 15px;
+            color: #34495e;
+            line-height: 1.5;
+        }
+        .legend-explanation strong {
+            color: #2c3e50;
+        }
+        #advice-section {
+            margin-top: 30px;
+            border-left: 4px solid #f39c12;
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 6px;
+            color: #7f6000;
+        }
+        #advice-section h3 {
+            margin-top: 0;
+        }
+        #advice-list {
+            margin-left: 20px;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Kişisel Finans Yöneticisi</h1>
+        
+        <!-- Gelirler Bölümü -->
+        <div class="section">
+            <h2>💰 Gelirler</h2>
+            <div class="form-group">
+                <label for="salary">Aylık Maaş:</label>
+                <input type="text" id="salary" required oninput="formatNumber(this)" />
+            </div>
+            <div class="form-group">
+                <label for="extraIncome">Ek Gelir:</label>
+                <input type="text" id="extraIncome" oninput="formatNumber(this)" />
+            </div>
+        </div>
+
+        <!-- Giderler Bölümü -->
+        <div class="section">
+            <h2>💸 Giderler</h2>
+            <div class="form-group">
+                <label for="rent">Kira Gideri:</label>
+                <input type="text" id="rent" oninput="formatNumber(this)" />
+            </div>
+            <div class="form-group">
+                <label for="electricity">Elektrik Faturası:</label>
+                <input type="text" id="electricity" oninput="formatNumber(this)" />
+            </div>
+            <div class="form-group">
+                <label for="water">Su Faturası:</label>
+                <input type="text" id="water" oninput="formatNumber(this)" />
+            </div>
+            <div class="form-group">
+                <label for="gas">Doğalgaz/Isınma Faturası:</label>
+                <input type="text" id="gas" oninput="formatNumber(this)" />
+            </div>
+            <div class="form-group">
+                <label for="groceries">Market ve Manav Harcaması:</label>
+                <input type="text" id="groceries" oninput="formatNumber(this)" />
+            </div>
+            <div class="form-group">
+                <label for="clothing">Kıyafet Harcaması:</label>
+                <input type="text" id="clothing" oninput="formatNumber(this)" />
+            </div>
+            <div class="form-group">
+                <label for="fuel">Araç Yakıtı Harcaması:</label>
+                <input type="text" id="fuel" oninput="formatNumber(this)" />
+            </div>
+            <div class="form-group">
+                <label for="meal">Yemek Gideri:</label>
+                <input type="text" id="meal" oninput="formatNumber(this)" />
+            </div>
+            <div class="form-group">
+                <label for="other">Diğer Giderler:</label>
+                <input type="text" id="other" oninput="formatNumber(this)" />
+            </div>
+            <div class="form-group">
+                <label for="loan">Kredi Gideri:</label>
+                <input type="text" id="loan" oninput="formatNumber(this)" />
+            </div>
+        </div>
+
+        <button onclick="calculateBalance()">Hesapla</button>
+        
+        <!-- Sonuçlar Bölümü -->
+        <div class="result-section">
+            <div class="result-item" id="monthly-balance"></div>
+            <div class="result-item" id="quarterly-balance"></div>
+            <div class="result-item" id="semiannual-balance"></div>
+            <div class="result-item" id="annual-balance"></div>
+        </div>
+
+        <!-- Tavsiye Bölümü -->
+        <div class="result-section" id="advice-section" style="display:none;">
+            <h3>💡 Tasarruf Tavsiyeleri</h3>
+            <ul id="advice-list"></ul>
+        </div>
+
+        <!-- Hedef Tasarruf Bölümü -->
+        <div class="section">
+            <h2>🎯 Hedef Tasarruf</h2>
+            <div class="form-group">
+                <label for="target-savings">Hedef Tutar:</label>
+                <input type="text" id="target-savings" oninput="formatNumber(this)" />
+            </div>
+            <button onclick="calculateTarget()">Hedefi Hesapla</button>
+            <div class="result-item" id="target-result"></div>
+        </div>
+
+        <!-- Grafik Bölümü -->
+        <div class="section">
+            <h2>📊 Birikim Gelişim Grafiği</h2>
+            <div class="chart-container">
+                <canvas id="savingsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Gider Dağılımı Pasta Grafiği -->
+        <div class="section">
+            <h2>📊 Gider Dağılımı (Pasta Grafik)</h2>
+            <div class="chart-container">
+                <canvas id="expensePieChart"></canvas>
+            </div>
+            <div class="legend-explanation">
+                <strong>Giderler kategorilere ayrıldı:</strong><br />
+                <ul>
+                    <li><strong>Barınma:</strong> Kira, elektrik, su, doğalgaz</li>
+                    <li><strong>Yaşam:</strong> Market, kıyafet, yemek</li>
+                    <li><strong>Ulaşım:</strong> Yakıt</li>
+                    <li><strong>Borçlar:</strong> Kredi</li>
+                    <li><strong>Diğer:</strong> Diğer giderler</li>
+                    <li><strong>Artan Bakiye:</strong> Pozitif bakiye varsa gösteriliyor</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sayı formatlama fonksiyonu
+        function formatNumber(input) {
+            let value = input.value.replace(/\D/g, '');
+            if(value) input.value = parseFloat(value).toLocaleString('tr-TR');
+        }
+
+        // Sayısal değer alma fonksiyonu
+        function getNumber(id) {
+            const element = document.getElementById(id);
+            return element ? parseFloat(element.value.replace(/\D/g, '')) || 0 : 0;
+        }
+
+        // Eşik değerler ve tavsiyeler objesi - buradan kolayca değiştirebilirsin
+        const expenseAdvice = {
+          rent: {
+            threshold: 30000,
+            advice: "Kiranızı azaltmak için daha uygun semtleri değerlendirebilirsiniz."
+          },
+          electricity: {
+            threshold: 1000,
+            advice: "Elektrik tüketimini azaltmak için enerji tasarruflu ampuller kullanın ve gereksiz ışıkları kapatın."
+          },
+          water: {
+            threshold: 1000,
+            advice: "Su tasarrufu için muslukları kapalı tutun ve suyu gereksiz yere akıtmayın."
+          },
+          gas: {
+            threshold: 2500,
+            advice: "Doğalgaz kullanımını optimize etmek için evinizi iyi izole edin ve ısıyı verimli kullanın."
+          },
+          groceries: {
+            threshold: 20000,
+            advice: "Market alışverişlerinde indirimleri takip edin ve ihtiyaç listesi hazırlayın."
+          },
+          clothing: {
+            threshold: 5000,
+            advice: "Kıyafet alırken sezon sonu indirimlerini değerlendirin."
+          },
+          fuel: {
+            threshold: 4000,
+            advice: "Araç kullanımını azaltarak yürüyüş veya toplu taşıma tercih edin."
+          },
+          meal: {
+            threshold: 5000,
+            advice: "Dışarıda öğün yemek yerine evde yemek yaparak tasarruf sağlayabilirsiniz."
+          },
+          other: {
+            threshold: 5000,
+            advice: "Gereksiz harcamaları gözden geçirin ve önceliklendirin."
+          },
+          loan: {
+            threshold: 10000,
+            advice: "Kredi borçlarınızı öncelikli ödeyerek faiz yükünü azaltabilirsiniz."
+          }
+        };
+
+        // Türkçe kalem isimleri için eşleme
+        const expenseLabels = {
+          rent: "Kira",
+          electricity: "Elektrik",
+          water: "Su",
+          gas: "Doğalgaz",
+          groceries: "Market",
+          clothing: "Kıyafet",
+          fuel: "Yakıt",
+          meal: "Yemek",
+          other: "Diğer",
+          loan: "Kredi"
+        };
+
+        // Tavsiye gösterme fonksiyonu
+        function showAdvice() {
+            const adviceSection = document.getElementById('advice-section');
+            const adviceList = document.getElementById('advice-list');
+            adviceList.innerHTML = ''; // Temizle
+
+            let anyAdvice = false;
+
+            for (const key in expenseAdvice) {
+                const amount = getNumber(key);
+                const { threshold, advice } = expenseAdvice[key];
+                if (amount > threshold) {
+                    anyAdvice = true;
+                    const li = document.createElement('li');
+                    li.textContent = `${expenseLabels[key]}: ${advice}`;
+                    adviceList.appendChild(li);
+                }
+            }
+
+            if (anyAdvice) {
+                adviceSection.style.display = 'block';
+            } else {
+                adviceSection.style.display = 'none';
+            }
+        }
+
+        // Grafik nesneleri
+        let savingsChart = null;
+        let expensePieChart = null;
+
+        // Birikim gelişim grafiği güncelleme
+        function updateChart(balance) {
+            const ctx = document.getElementById('savingsChart').getContext('2d');
+            const months = [1, 3, 6, 12, 15, 17, 24];
+            const labels = months.map(m => `${m} Ay`);
+            const data = months.map(m => balance * m);
+
+            if (savingsChart) {
+                savingsChart.destroy();
+            }
+
+            savingsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Birikim Tutarı (TRY)',
+                        data: data,
+                        borderColor: '#27ae60',
+                        backgroundColor: 'rgba(39, 174, 96, 0.2)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        borderWidth: 3,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                font: { size: 14 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ctx.parsed.y.toLocaleString('tr-TR') + ' ₺'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: value => value.toLocaleString('tr-TR') + ' ₺'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gider dağılımı pasta grafiği güncelleme
+        function updateExpensePieChart(balance) {
+            const ctx = document.getElementById('expensePieChart').getContext('2d');
+
+            // Gider kategorileri toplamları
+            const barinma = getNumber('rent') + getNumber('electricity') + getNumber('water') + getNumber('gas');
+            const yasam = getNumber('groceries') + getNumber('clothing') + getNumber('meal');
+            const ulasim = getNumber('fuel');
+            const borclar = getNumber('loan');
+            const diger = getNumber('other');
+            const artanBakiye = balance > 0 ? balance : 0;
+
+            const data = [barinma, yasam, ulasim, borclar, diger, artanBakiye];
+            const labels = ['Barınma', 'Yaşam', 'Ulaşım', 'Borçlar', 'Diğer', 'Artan Bakiye'];
+            const backgroundColors = [
+                '#3498db', // Barınma - mavi
+                '#9b59b6', // Yaşam - mor
+                '#e67e22', // Ulaşım - turuncu
+                '#e74c3c', // Borçlar - kırmızı
+                '#95a5a6', // Diğer - gri
+                '#2ecc71'  // Artan Bakiye - yeşil
+            ];
+
+            if (expensePieChart) {
+                expensePieChart.destroy();
+            }
+
+            expensePieChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: backgroundColors,
+                        borderColor: '#fff',
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 14 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => {
+                                    const label = ctx.label || '';
+                                    const value = ctx.parsed || 0;
+                                    return `${label}: ${value.toLocaleString('tr-TR')} ₺`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Ana hesaplama fonksiyonu
+        function calculateBalance() {
+            try {
+                const income = getNumber('salary') + getNumber('extraIncome');
+                const expenses = getNumber('rent') + getNumber('electricity') + getNumber('water') +
+                  getNumber('gas') + getNumber('groceries') +
+                  getNumber('clothing') + getNumber('fuel') +
+                  getNumber('meal') +
+                  getNumber('other') +
+                  getNumber('loan');
+
+                const balance = income - expenses;
+                updateBalanceResults(balance);
+                updateChart(balance);
+                updateExpensePieChart(balance);
+                showAdvice();  // Tavsiye gösterimi eklendi
+            } catch (error) {
+                showError("Hesaplama sırasında bir hata oluştu: " + error.message);
+            }
+        }
+
+        // Bakiye sonuçlarını güncelleme
+        function updateBalanceResults(balance) {
+            const formatter = new Intl.NumberFormat('tr-TR', {
+                style: 'currency',
+                currency: 'TRY'
+            });
+
+            document.getElementById('monthly-balance').innerHTML =
+                `📅 1 Aylık Kalan: <strong>${formatter.format(balance)}</strong>`;
+            document.getElementById('quarterly-balance').innerHTML =
+                `📆 3 Aylık Kalan: <strong>${formatter.format(balance * 3)}</strong>`;
+            document.getElementById('semiannual-balance').innerHTML =
+                `🗓️ 6 Aylık Kalan: <strong>${formatter.format(balance * 6)}</strong>`;
+            document.getElementById('annual-balance').innerHTML =
+                `📅 Yıllık Kalan: <strong>${formatter.format(balance * 12)}</strong>`;
+        }
+
+        // Hedef hesaplama fonksiyonu
+        function calculateTarget() {
+            try {
+                const target = getNumber('target-savings');
+                const balance = getNumber('salary') + getNumber('extraIncome') -
+                  (getNumber('rent') + getNumber('electricity') + getNumber('water') +
+                    getNumber('gas') + getNumber('groceries') +
+                    getNumber('clothing') + getNumber('fuel') +
+                    getNumber('meal') +
+                    getNumber('other') +
+                    getNumber('loan'));
+
+                if (balance <= 0) {
+                    showError("Lütfen önce geçerli bir bakiye hesaplayın!");
+                    return;
+                }
+
+                const months = Math.ceil(target / balance);
+                document.getElementById('target-result').innerHTML =
+                    `⏳ Hedefinize ulaşma süresi: <strong>${months} ay</strong>`;
+            } catch (error) {
+                showError("Hedef hesaplama sırasında hata: " + error.message);
+            }
+        }
+
+        // Hata gösterimi fonksiyonu
+        function showError(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.textContent = message;
+            document.querySelector('.container').appendChild(errorDiv);
+            setTimeout(() => errorDiv.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
