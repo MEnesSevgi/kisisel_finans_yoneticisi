@@ -1,0 +1,1 @@
+# kisisel_finans_yoneticisi
